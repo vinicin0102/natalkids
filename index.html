@@ -57,6 +57,21 @@ p{margin:0 0 12px}
 .sheet::before{content:"";position:absolute;inset:8px;border:2px dashed #d6c9b8;border-radius:4px;pointer-events:none}
 .sheet img{display:block;width:100%;height:auto;border-radius:3px;position:relative}
 .cut{position:absolute;top:-4px;left:26px;background:#fffdf8;color:#8a7c6b;font-size:13px;font-weight:700;padding:0 8px}
+.esteira-sec{overflow:hidden;padding-left:0;padding-right:0}
+.esteira-sec .wrap{padding-inline:max(5vw,16px)}
+.esteira{overflow:hidden;margin-top:26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.esteira+.esteira{margin-top:18px}
+.trilho{display:flex;width:max-content;animation:esteira 80s linear infinite}
+.esteira.rev .trilho{animation-direction:reverse;animation-duration:90s}
+.esteira:hover .trilho,.esteira:focus-within .trilho{animation-play-state:paused}
+.trilho figure{flex:none;margin:0 18px 0 0}
+.trilho img{display:block;height:330px;width:auto;border-radius:6px;background:#fffdf8;box-shadow:0 10px 24px rgba(60,20,10,.18)}
+.trilho figcaption{font-size:13.5px;color:var(--soft);text-align:center;margin-top:9px;line-height:1.3}
+.trilho figcaption b{display:block;font-family:Fredoka,sans-serif;font-size:14px;color:var(--ink)}
+@keyframes esteira{to{transform:translateX(-50%)}}
+@media(max-width:640px){.trilho img{height:220px}.trilho figure{margin-right:12px}.trilho figcaption{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.esteira{overflow-x:auto}.trilho{animation:none}}
+.esteira-nota{text-align:center;font-size:14.5px;color:var(--soft);margin:18px max(5vw,16px) 0}
 .vsl .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:960px}
 .vsl h2{margin-bottom:10px}
 .vsl .lead{margin-bottom:22px}
@@ -245,6 +260,45 @@ footer p{max-width:760px;margin:0 auto 8px}
   </div>
 </section>
 
+<section class="band esteira-sec" aria-labelledby="esteira-t">
+  <div class="wrap" style="text-align:center">
+    <h2 id="esteira-t">Veja as páginas que você vai imprimir</h2>
+    <p class="lead">Páginas reais dos moldes, das letras e dos bônus. Passe o mouse ou toque para pausar.</p>
+  </div>
+  <div class="esteira" tabindex="0" aria-label="Páginas do Kit Apresentação">
+    <div class="trilho">
+      <figure><img src="img/esteira/k01.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Capa do tema Anjos do Natal com um anjinho"><figcaption><b>Anjos do Natal</b>Capa do tema</figcaption></figure>
+      <figure><img src="img/esteira/k02.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Molde do coletinho de anjo, tamanho M, com linha de recorte"><figcaption><b>Coletinho M</b>Anjos do Natal</figcaption></figure>
+      <figure><img src="img/esteira/k03.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Medalhões de Maria, José, pastor e rei para recortar"><figcaption><b>Medalhões</b>Maria, José, pastor e rei</figcaption></figure>
+      <figure><img src="img/esteira/k04.jpg" width="674" height="476" loading="lazy" decoding="async" alt="Molde da lanterninha com quatro cenas do Natal"><figcaption><b>Lanterninha</b>Cenas do Natal</figcaption></figure>
+      <figure><img src="img/esteira/k05.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Coletinho de anjo na versão para colorir"><figcaption><b>Para colorir</b>Coletinho de anjo</figcaption></figure>
+      <figure><img src="img/esteira/k06.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Molde da estrela de mão, frente e verso"><figcaption><b>Estrela de mão</b>Frente e verso</figcaption></figure>
+      <figure><img src="img/esteira/k07.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Molde do coletinho vermelho com sino dourado"><figcaption><b>Coletinho M</b>Luz do Mundo</figcaption></figure>
+      <figure><img src="img/esteira/k08.jpg" width="674" height="476" loading="lazy" decoding="async" alt="Molde da coroinha com estrelas e tira de trás com marcas P, M e G"><figcaption><b>Coroinha</b>Ajusta nos 3 tamanhos</figcaption></figure>
+      <figure><img src="img/esteira/k09.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Letra da música Brilha, estrela em letra grande"><figcaption><b>Letra da música</b>Brilha, estrela</figcaption></figure>
+      <figure><img src="img/esteira/k10.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Página do guia com o passo a passo do coletinho, da coroinha e da lanterninha"><figcaption><b>Guia de montagem</b>Passo a passo</figcaption></figure>
+      <figure><img src="img/esteira/k11.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Capa do tema A Estrela de Belém"><figcaption><b>Estrela de Belém</b>Capa do tema</figcaption></figure>
+      <figure><img src="img/esteira/k12.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Capa do tema Luz do Mundo com um sino dourado"><figcaption><b>Luz do Mundo</b>Capa do tema</figcaption></figure>
+    </div>
+  </div>
+  <div class="esteira rev" tabindex="0" aria-label="Páginas dos bônus do Kit Natal Completo">
+    <div class="trilho">
+      <figure><img src="img/esteira/b01.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Capa da árvore de Natal gigante"><figcaption><b>Bônus</b>Árvore de Natal gigante</figcaption></figure>
+      <figure><img src="img/esteira/b02.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Folha com 10 mini cartões de fé com versículos"><figcaption><b>Bônus</b>Mini cartões de fé</figcaption></figure>
+      <figure><img src="img/esteira/b03.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Duas cartelas do Bingo das Bênçãos"><figcaption><b>Bônus</b>Bingo das Bênçãos</figcaption></figure>
+      <figure><img src="img/esteira/b04.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Quatro marcadores bíblicos coloridos com versículos"><figcaption><b>Bônus</b>Marcadores bíblicos</figcaption></figure>
+      <figure><img src="img/esteira/b05.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Mapa de montagem da árvore gigante com 12 folhas"><figcaption><b>Árvore gigante</b>Mapa de montagem</figcaption></figure>
+      <figure><img src="img/esteira/b06.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Molde da caixinha de sorteio do bingo"><figcaption><b>Bingo</b>Caixinha de sorteio</figcaption></figure>
+      <figure><img src="img/esteira/b07.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Capa dos 150 mini cartões de fé"><figcaption><b>Bônus</b>150 mini cartões</figcaption></figure>
+      <figure><img src="img/esteira/b08.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Árvore de Natal com laços, sinos e presentes em uma folha"><figcaption><b>Árvore</b>Versão mini</figcaption></figure>
+      <figure><img src="img/esteira/b09.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Capa do Bingo das Bênçãos"><figcaption><b>Bônus</b>Bingo das Bênçãos</figcaption></figure>
+      <figure><img src="img/esteira/b10.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Capa dos 12 marcadores bíblicos"><figcaption><b>Bônus</b>12 marcadores</figcaption></figure>
+      <figure><img src="img/esteira/b11.jpg" width="476" height="674" loading="lazy" decoding="async" alt="Folha com 48 fichas de palavras para o sorteio do bingo"><figcaption><b>Bingo</b>48 fichas de sorteio</figcaption></figure>
+    </div>
+  </div>
+  <p class="esteira-nota">A árvore gigante, os mini cartões, os marcadores e o bingo fazem parte do Kit Natal Completo.</p>
+</section>
+
 <section class="band">
   <div class="wrap">
     <h2>Feito para quem prepara o Natal das crianças</h2>
@@ -353,6 +407,10 @@ footer p{max-width:760px;margin:0 auto 8px}
     basico:   { content_name: 'Kit Natal - Apresentação', value: 10.00 },
     completo: { content_name: 'Kit Natal - Completo',     value: 19.90 }
   };
+  // esteira: duplica as páginas para o carrossel girar sem emenda
+  document.querySelectorAll('.trilho').forEach(t => {
+    [...t.children].forEach(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; t.appendChild(c); });
+  });
   const track = (ev, d) => { try { if (window.fbq) fbq('track', ev, d); } catch (e) {} };
   const trackCustom = (ev, d) => { try { if (window.fbq) fbq('trackCustom', ev, d); } catch (e) {} };
 
